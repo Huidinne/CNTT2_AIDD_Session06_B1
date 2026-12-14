@@ -17,8 +17,8 @@ Các quyết định của nhóm mà code hiện tại chưa thể hiện. Mỗi
 4. **Mọi danh sách trình bày bằng thẻ, không dùng bảng.**
    *Kiểm:* DOM không có `<table>`; ở chế độ điện thoại (rộng 375px) các thẻ xếp một cột, không có thanh cuộn ngang.
 
-5. **Màn "Phòng họp": chọn một ngày, mỗi phòng một thẻ** gồm tên, "Sức chứa: N người", các khung giờ đã đặt trong ngày đó (hoặc "Còn trống cả ngày") và nút "Đặt phòng này" mở form đặt phòng với phòng đó đã được chọn sẵn.
-   *Kiểm:* chọn 14/12/2026 → Phòng Sen hiện "09:00–10:00 đã đặt", Phòng Mai hiện "Còn trống cả ngày"; bấm "Đặt phòng này" ở Phòng Trúc → form chọn sẵn Phòng Trúc.
+5. **Màn "Phòng họp": chọn một ngày, mỗi phòng một thẻ** gồm tên, "Sức chứa: N người", các khung giờ đã đặt trong ngày đó (hoặc "Còn trống cả ngày") và nút "Đặt phòng này" mở form đặt phòng với phòng đó **và ngày đang xem** đã được chọn sẵn. Chuyển màn thì giữ lựa chọn người dùng đang có (phòng, ngày), không tự đặt lại về hôm nay.
+   *Kiểm:* chọn 14/12/2026 → Phòng Sen hiện "09:00–10:00 đã đặt", Phòng Mai hiện "Còn trống cả ngày"; đổi sang 15/12/2026, bấm "Đặt phòng này" ở Phòng Trúc → form chọn sẵn Phòng Trúc **và** 15/12/2026. *(Bổ sung sau lượt B: agent đã mở form với ngày hôm nay.)*
 
 6. **Màn "Lịch của tôi" chỉ hiện lịch của Nam**, mỗi thẻ gồm nội dung, tên phòng, "ngày · giờ bắt đầu–giờ kết thúc" và nhãn trạng thái "Đã đặt" hoặc "Đã hủy".
    *Kiểm:* lịch "Phỏng vấn" của Hà không xuất hiện; "Họp nhóm tuần" hiện "14/12/2026 · 09:00–10:00" và nhãn "Đã đặt".

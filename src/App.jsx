@@ -13,8 +13,8 @@ const viewFromHash = () => (VIEWS.find((view) => view.hash === window.location.h
 
 export default function App() {
   const [view, setView] = useState(viewFromHash);
-  // Phòng chọn sẵn khi bấm "Đặt phòng này"; đổi khóa để form tạo lại với phòng đó.
-  const [booking, setBooking] = useState({roomId: null, key: 0});
+  // Phòng và ngày chọn sẵn khi bấm "Đặt phòng này"; đổi khóa để form tạo lại với giá trị đó.
+  const [booking, setBooking] = useState({roomId: null, date: null, key: 0});
 
   useEffect(() => {
     const onHashChange = () => setView(viewFromHash());
@@ -27,8 +27,8 @@ export default function App() {
     setView(id);
   };
 
-  const bookRoom = (roomId) => {
-    setBooking((current) => ({roomId, key: current.key + 1}));
+  const bookRoom = (roomId, date) => {
+    setBooking((current) => ({roomId, date, key: current.key + 1}));
     go('book');
   };
 
@@ -46,7 +46,7 @@ export default function App() {
                   aria-current={view === item.id ? 'page' : undefined}
                   onClick={(event) => {
                     event.preventDefault();
-                    if (item.id === 'book') setBooking((current) => ({roomId: null, key: current.key + 1}));
+                    if (item.id === 'book') setBooking((current) => ({roomId: null, date: null, key: current.key + 1}));
                     go(item.id);
                   }}
                 >
@@ -61,7 +61,7 @@ export default function App() {
         {view === 'book' && (
           <section>
             <h1>Đặt phòng</h1>
-            <BookingForm key={booking.key} initialRoomId={booking.roomId} />
+            <BookingForm key={booking.key} initialRoomId={booking.roomId} initialDate={booking.date} />
           </section>
         )}
         {view === 'rooms' && <RoomsPage onBook={bookRoom} />}

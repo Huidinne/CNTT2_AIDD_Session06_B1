@@ -9,13 +9,13 @@ for (let minutes = 7 * 60; minutes <= 21 * 60; minutes += 15) {
   TIMES.push(`${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`);
 }
 
-export default function BookingForm({initialRoomId}) {
+export default function BookingForm({initialRoomId, initialDate}) {
   const [rooms, setRooms] = useState([]);
   const [loadError, setLoadError] = useState('');
   const [form, setForm] = useState({
     roomId: initialRoomId ? String(initialRoomId) : '',
     title: '',
-    date: todayIso(),
+    date: initialDate || todayIso(),
     startTime: '09:00',
     endTime: '10:00',
   });

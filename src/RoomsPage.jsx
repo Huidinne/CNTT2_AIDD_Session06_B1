@@ -49,7 +49,7 @@ export default function RoomsPage({onBook}) {
                     ))}
                   </ul>
                 )}
-                <button type="button" className="button button--primary" onClick={() => onBook(room.id)}>Đặt phòng này</button>
+                <button type="button" className="button button--primary" onClick={() => onBook(room.id, date)}>Đặt phòng này</button>
               </li>
             );
           })}
